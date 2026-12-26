@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Halcyon Tachometer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-container">
+    <header class="game-header">
+      <h1>HALCYON TACHOMETER</h1>
+      <p class="subtitle">Govern the Shafts. Control the Pressure.</p>
+    </header>
+
+    <div class="canvas-wrapper">
+      <canvas id="gameCanvas" width="1000" height="600"></canvas>
+    </div>
+
+    <section class="controls-info" aria-label="Controls and Instructions">
+      <h2>Controls &amp; Instructions</h2>
+      <p>
+        Monitor shaft speed (RPM) and steam pressure on the tachometer gauges.
+        Adjust the governor valves and throttle controls to keep every shaft within safe operating limits.
+      </p>
+      <ul class="controls-list">
+        <li><strong>Mouse / Touch:</strong> Click or drag controls on the panel to regulate valves and gears</li>
+        <li><strong>Keyboard:</strong> Use arrow keys or number keys for quick adjustments, and <code>Space</code> to pause</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

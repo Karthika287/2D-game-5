@@ -1,0 +1,228 @@
+/* G0886 - Halcyon Tachometer
+   Theme: Sheltered Tidepools, Mechanical Instruments & Vintage Nautical Engineering */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --ocean-abyss: #04111c;
+  --ocean-deep: #071e30;
+  --ocean-mid: #0c3147;
+  --tidepool-teal: #12485c;
+  --seafoam: #7fd4cb;
+  --seafoam-soft: #a9dbe0;
+  --brass-bright: #e8cf97;
+  --brass-mid: #c59f59;
+  --brass-dim: rgba(197, 159, 89, 0.32);
+  --frame-navy: #061423;
+  --panel-bg: rgba(7, 25, 40, 0.82);
+  --text-primary: #e2eff5;
+  --text-muted: #9ebbc9;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1.25rem;
+  font-family: "Segoe UI", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--ocean-abyss);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(28, 108, 125, 0.28), transparent 70%),
+    radial-gradient(circle at 18% 82%, rgba(18, 86, 104, 0.22), transparent 50%),
+    radial-gradient(circle at 84% 76%, rgba(111, 211, 200, 0.1), transparent 45%),
+    linear-gradient(170deg, var(--ocean-deep) 0%, var(--ocean-mid) 45%, var(--ocean-abyss) 100%);
+  line-height: 1.5;
+}
+
+.game-container {
+  width: 100%;
+  max-width: 1032px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.game-header {
+  width: 100%;
+  text-align: center;
+  padding: 0.35rem 1rem 0.65rem;
+  border-bottom: 1px solid var(--brass-dim);
+  position: relative;
+}
+
+.game-header::after {
+  content: "";
+  display: block;
+  width: 140px;
+  height: 2px;
+  margin: 0.65rem auto -0.7rem;
+  background: linear-gradient(90deg, transparent, var(--brass-mid), var(--seafoam), var(--brass-mid), transparent);
+  opacity: 0.85;
+}
+
+.game-header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.65),
+    0 0 18px rgba(127, 212, 203, 0.16);
+}
+
+.subtitle {
+  margin: 0.35rem 0 0;
+  font-size: clamp(0.88rem, 1.5vw, 1.02rem);
+  letter-spacing: 0.08em;
+  color: var(--seafoam-soft);
+  font-weight: 500;
+}
+
+.canvas-wrapper {
+  width: 100%;
+  max-width: 1020px;
+  padding: 10px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #0b2439 0%, var(--frame-navy) 55%, #040e18 100%);
+  border: 1.5px solid rgba(197, 159, 89, 0.38);
+  box-shadow:
+    0 18px 42px rgba(2, 9, 16, 0.78),
+    0 4px 14px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(232, 207, 151, 0.18),
+    inset 0 0 0 1px rgba(127, 212, 203, 0.12);
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+  aspect-ratio: 1000 / 600;
+  margin: 0 auto;
+  border-radius: 7px;
+  background-color: #061524;
+  border: 1px solid rgba(110, 175, 202, 0.22);
+  box-shadow: inset 0 0 28px rgba(2, 10, 18, 0.85);
+}
+
+.controls-info {
+  width: 100%;
+  max-width: 1020px;
+  padding: 1rem 1.35rem;
+  border-radius: 10px;
+  background: var(--panel-bg);
+  border: 1px solid rgba(127, 212, 203, 0.2);
+  box-shadow:
+    0 10px 24px rgba(2, 9, 16, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.controls-info h2 {
+  margin: 0 0 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.controls-info h2::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--seafoam);
+  box-shadow: 0 0 8px rgba(127, 212, 203, 0.65);
+  flex-shrink: 0;
+}
+
+.controls-info p {
+  margin: 0 0 0.65rem;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+}
+
+.controls-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.5rem 1.25rem;
+}
+
+.controls-list li {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  padding-left: 0.85rem;
+  position: relative;
+}
+
+.controls-list li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: var(--brass-mid);
+  font-weight: 700;
+}
+
+.controls-list strong {
+  color: var(--seafoam-soft);
+  font-weight: 600;
+}
+
+.controls-info code {
+  display: inline-block;
+  padding: 0.08rem 0.42rem;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.82rem;
+  color: var(--brass-bright);
+  background: rgba(12, 42, 62, 0.9);
+  border: 1px solid rgba(197, 159, 89, 0.35);
+  border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 1rem 0.75rem;
+    align-items: flex-start;
+  }
+
+  .game-container {
+    gap: 0.85rem;
+  }
+
+  .canvas-wrapper {
+    padding: 6px;
+    border-radius: 9px;
+  }
+
+  .controls-info {
+    padding: 0.85rem 1rem;
+  }
+
+  .controls-info p,
+  .controls-list li {
+    font-size: 0.85rem;
+  }
+}
